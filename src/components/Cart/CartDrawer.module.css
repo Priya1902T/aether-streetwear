@@ -1,0 +1,74 @@
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  background: #111;
+  z-index: 300;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(201, 164, 92, 0.25);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.header h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.header button {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty {
+  color: var(--text-dim);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.item button {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.item button:hover {
+  color: var(--red);
+}
+
+.total {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--gold);
+}

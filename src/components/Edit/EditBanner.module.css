@@ -1,0 +1,132 @@
+.banner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 0.9fr;
+  min-height: 320px;
+  background: var(--ink);
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.cell img {
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.text {
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  background: url('/images/paper.webp') 75% 60% / 230% auto no-repeat;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 2.4rem;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.line {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.seal {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 1rem;
+  width: 34px;
+  padding: 6px 0;
+  background: var(--red);
+  writing-mode: vertical-rl;
+  text-align: center;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  color: rgba(11, 11, 11, 0.75);
+}
+
+.stay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.8));
+}
+
+.stayText {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: left;
+  margin-left: 25%;
+}
+
+.sealSmall {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 46px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  color: rgba(11, 11, 11, 0.75);
+}
+
+@media (max-width: 900px) {
+  .banner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .text {
+    grid-column: 1 / -1;
+  }
+}

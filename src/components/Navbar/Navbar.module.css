@@ -1,0 +1,149 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 4vw;
+  background: #060606;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.topLinks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sep {
+  width: 1px;
+  height: 0.8rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 4vw;
+  background: rgba(11, 11, 11, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: #d98a4e;
+}
+
+.logoJp {
+  font-family: var(--font-jp);
+  color: #c0392b;
+  font-size: 1.7rem;
+  margin-left: 0.2rem;
+}
+
+.links {
+  display: flex;
+  gap: 2.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.links a {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.links a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cartBtn {
+  position: relative;
+  display: flex;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuBtn {
+  display: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--ink);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.closeBtn {
+  align-self: flex-end;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+  .menuBtn {
+    display: block;
+  }
+  .topLinks {
+    display: none;
+  }
+  .topbar {
+    justify-content: center;
+  }
+}

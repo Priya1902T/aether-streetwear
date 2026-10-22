@@ -1,0 +1,62 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 2rem 4vw;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: #d98a4e;
+}
+
+.jp {
+  font-family: var(--font-jp);
+  color: #c0392b;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  gap: 2.2rem;
+  font-size: 0.75rem;
+}
+
+.links a:hover {
+  color: var(--gold);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.social {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.social a:hover {
+  color: var(--gold);
+}
+
+.pay {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}

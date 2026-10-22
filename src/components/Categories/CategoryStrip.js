@@ -1,0 +1,19 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { categories } from '@/data/products';
+import styles from './CategoryStrip.module.css';
+
+export default function CategoryStrip() {
+  return (
+    <section className={styles.strip}>
+      {categories.map((c) => (
+        <Link key={c.label} href={c.href} className={styles.item}>
+          <span className={styles.thumb}>
+            <Image src={c.image} alt="" fill sizes="96px" style={{ objectPosition: c.pos }} />
+          </span>
+          <span className={styles.label}>{c.label}</span>
+        </Link>
+      ))}
+    </section>
+  );
+}

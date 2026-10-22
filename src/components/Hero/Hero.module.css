@@ -1,0 +1,239 @@
+.hero {
+  position: relative;
+  min-height: 560px;
+  height: calc(100vh - 7rem);
+  max-height: 760px;
+  background: var(--ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* The supplied ink-and-paper artwork, black on the left and parchment on the right */
+.paper {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 30%;
+  background: url('/images/paper.webp') center / cover no-repeat;
+}
+
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background: linear-gradient(90deg, var(--ink), transparent);
+}
+
+.copy {
+  position: relative;
+  z-index: 3;
+  padding-left: 9vw;
+  max-width: 46vw;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 1.2rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+}
+
+.title span {
+  display: block;
+  overflow: hidden;
+}
+
+.sub {
+  margin-top: 1.6rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.sub a:hover {
+  color: var(--gold);
+}
+
+.sub em {
+  font-style: normal;
+  color: var(--text-dim);
+  margin: 0 0.4rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 1rem 1.8rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.3s, gap 0.3s;
+}
+
+.cta:hover {
+  background: var(--paper-light);
+  gap: 2.2rem;
+}
+
+.photos {
+  position: absolute;
+  z-index: 2;
+  right: 8vw;
+  bottom: 0;
+  top: 8%;
+  width: 46vw;
+  max-width: 720px;
+}
+
+.photo {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.photoA {
+  left: 0;
+  bottom: 0;
+  width: 55%;
+  height: 100%;
+}
+
+.photoB {
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  height: 86%;
+}
+
+.sealBig {
+  position: absolute;
+  z-index: 3;
+  top: 6%;
+  left: 1.5vw;
+  width: 84px;
+  height: 170px;
+  background: var(--red);
+  padding: 8px 10px;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18);
+}
+
+.sealBig span {
+  display: block;
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: rgba(11, 11, 11, 0.75);
+  height: 100%;
+  overflow: hidden;
+}
+
+.sealSmall {
+  position: absolute;
+  z-index: 3;
+  top: 6%;
+  left: calc(1.5vw + 98px);
+  width: 40px;
+  height: 56px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: rgba(11, 11, 11, 0.75);
+}
+
+.vertLeft,
+.vertRight {
+  position: absolute;
+  z-index: 3;
+  writing-mode: vertical-rl;
+  font-family: var(--font-jp);
+  letter-spacing: 0.25em;
+}
+
+.vertLeft {
+  left: 2.4vw;
+  bottom: 8%;
+  font-size: 1.05rem;
+  color: var(--gold-soft);
+}
+
+.vertRight {
+  right: 2vw;
+  top: 10%;
+  font-size: 1.7rem;
+  color: var(--ink);
+}
+
+.sealRight {
+  position: absolute;
+  z-index: 3;
+  right: 1.8vw;
+  top: calc(10% + 12rem);
+  width: 38px;
+  padding: 6px 0;
+  background: var(--red);
+  writing-mode: vertical-rl;
+  text-align: center;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: rgba(11, 11, 11, 0.75);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    max-height: none;
+    padding: 3rem 0 0;
+  }
+  .copy {
+    padding: 0 6vw;
+    max-width: none;
+  }
+  .photos {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    right: auto;
+    top: auto;
+    margin-top: 2.5rem;
+    max-width: none;
+  }
+  .sealBig,
+  .sealSmall,
+  .vertLeft,
+  .vertRight,
+  .sealRight {
+    display: none;
+  }
+}
