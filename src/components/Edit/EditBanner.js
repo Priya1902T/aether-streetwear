@@ -1,7 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { photos } from '@/data/products';
 import Reveal from '@/components/Reveal/Reveal';
+import ParallaxImage from '@/components/Parallax/ParallaxImage';
+import SplitHeading from '@/components/SplitHeading/SplitHeading';
 import styles from './EditBanner.module.css';
 
 export default function EditBanner() {
@@ -11,9 +12,7 @@ export default function EditBanner() {
         <div className={styles.paper} />
         <Reveal className={styles.copy}>
           <p className={styles.eyebrow}>The Edit</p>
-          <h2 className={styles.title}>
-            More than<br />just clothes
-          </h2>
+          <SplitHeading text={'More than\njust clothes'} className={styles.title} />
           <p className={styles.line}>It&rsquo;s a mindset.</p>
           <Link href="/shop" className={styles.link}>Explore <span aria-hidden="true">→</span></Link>
         </Reveal>
@@ -21,14 +20,14 @@ export default function EditBanner() {
       </div>
 
       <div className={styles.cell}>
-        <Image src={photos.editA} alt="Model in a graphic tee" fill sizes="(max-width: 900px) 100vw, 28vw" />
+        <ParallaxImage src={photos.editA} alt="Model in a graphic tee" sizes="(max-width: 900px) 100vw, 28vw" speed={9} />
       </div>
       <div className={styles.cell}>
-        <Image src={photos.editB} alt="Model in a pink tee" fill sizes="(max-width: 900px) 100vw, 28vw" />
+        <ParallaxImage src={photos.editB} alt="Model in a pink tee" sizes="(max-width: 900px) 100vw, 28vw" speed={-9} />
       </div>
 
       <div className={`${styles.cell} ${styles.stay}`}>
-        <Image src={photos.editC} alt="Distressed dragon tee" fill sizes="(max-width: 900px) 100vw, 22vw" />
+        <ParallaxImage src={photos.editC} alt="Distressed dragon tee" sizes="(max-width: 900px) 100vw, 22vw" speed={9} />
         <div className={styles.dark} />
         <p className={styles.stayText}>
           Stay<br />Real<br />Stay<br />Kuro

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { products } from '@/data/products';
 import ProductCard from '@/components/Product/ProductCard';
 import Reveal from '@/components/Reveal/Reveal';
+import SplitHeading from '@/components/SplitHeading/SplitHeading';
 import styles from './PopularProducts.module.css';
 
 // Same five pieces as the reference layout
@@ -15,7 +16,7 @@ export default function PopularProducts() {
       <div className={styles.head}>
         <div>
           <p className={styles.eyebrow}>Our Picks</p>
-          <h2 className={styles.title}>Popular This Week</h2>
+          <SplitHeading text="Popular This Week" className={styles.title} />
         </div>
         <Link href="/shop" className={styles.all}>
           View all products <span aria-hidden="true">→</span>

@@ -1,7 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { photos } from '@/data/products';
 import Reveal from '@/components/Reveal/Reveal';
+import ParallaxImage from '@/components/Parallax/ParallaxImage';
+import SplitHeading from '@/components/SplitHeading/SplitHeading';
 import styles from './FeaturedCollections.module.css';
 
 const tiles = [
@@ -21,7 +22,7 @@ export default function FeaturedCollections() {
       <div className={styles.inner}>
         <Reveal className={styles.copy}>
           <p className={styles.eyebrow}>Featured Collections</p>
-          <h2 className={styles.title}>Iconic Pieces</h2>
+          <SplitHeading text={'Iconic\nPieces'} className={styles.title} />
           <p className={styles.text}>Timeless designs. Premium comfort. Built for every season.</p>
           <Link href="/shop" className={styles.explore}>
             Explore all <span aria-hidden="true">→</span>
@@ -31,7 +32,7 @@ export default function FeaturedCollections() {
         <Reveal className={styles.tiles} stagger={0.12}>
           {tiles.map((t) => (
             <Link key={t.label} href={t.href} className={styles.tile}>
-              <Image src={t.image} alt={t.label} fill sizes="(max-width: 900px) 50vw, 15vw" />
+              <ParallaxImage src={t.image} alt={t.label} sizes="(max-width: 900px) 50vw, 15vw" speed={7} />
               <span className={styles.shade} />
               <span className={styles.caption}>
                 <strong>{t.label}</strong>

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CartProvider } from '@/components/Cart/CartContext';
 import Navbar from '@/components/Navbar/Navbar';
+import ScrollProgress from '@/components/ScrollProgress/ScrollProgress';
 import Footer from '@/components/Footer/Footer';
 import CartDrawer from '@/components/Cart/CartDrawer';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
@@ -14,6 +15,7 @@ export default function AppShell({ children }) {
 
   return (
     <CartProvider>
+      <ScrollProgress />
       <Navbar onCartClick={() => setIsCartOpen(true)} />
       <main>{children}</main>
       <Footer />

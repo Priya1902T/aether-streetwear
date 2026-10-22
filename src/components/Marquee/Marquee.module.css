@@ -1,0 +1,39 @@
+.section {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 2.2rem 0;
+  background: var(--ink);
+  border-top: 1px solid rgba(201, 164, 92, 0.25);
+  border-bottom: 1px solid rgba(201, 164, 92, 0.25);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.word {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold);
+}
+
+.solid {
+  color: var(--gold);
+  -webkit-text-stroke: 0;
+}
+
+.star {
+  color: var(--red);
+  font-size: 1.6rem;
+}

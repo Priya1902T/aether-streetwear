@@ -27,6 +27,26 @@ export default function Hero() {
         .from(`.${styles.sub}`, { opacity: 0, y: 20, duration: 0.7 }, '-=0.5')
         .from(`.${styles.cta}`, { opacity: 0, y: 20, duration: 0.7 }, '-=0.5')
         .from(`.${styles.photo}`, { opacity: 0, x: 60, duration: 1.1, stagger: 0.15 }, 0.2);
+
+      // Scroll choreography: copy lifts away, the two photos drift at different speeds
+      const scrub = { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to(`.${styles.copy}`, { yPercent: -25, opacity: 0.1, ease: 'none', scrollTrigger: scrub });
+      gsap.to(`.${styles.photoA}`, { yPercent: -10, ease: 'none', scrollTrigger: scrub });
+      gsap.to(`.${styles.photoB}`, { yPercent: -24, ease: 'none', scrollTrigger: scrub });
+      gsap.to([`.${styles.sealBig}`, `.${styles.sealSmall}`], { yPercent: -60, ease: 'none', scrollTrigger: scrub });
+
+      // Magnetic CTA
+      const cta = ref.current.querySelector(`.${styles.cta}`);
+      const xTo = gsap.quickTo(cta, 'x', { duration: 0.5, ease: 'power3' });
+      const yTo = gsap.quickTo(cta, 'y', { duration: 0.5, ease: 'power3' });
+      const move = (e) => {
+        const r = cta.getBoundingClientRect();
+        xTo((e.clientX - (r.left + r.width / 2)) * 0.35);
+        yTo((e.clientY - (r.top + r.height / 2)) * 0.35);
+      };
+      const leave = () => { xTo(0); yTo(0); };
+      cta.addEventListener('mousemove', move);
+      cta.addEventListener('mouseleave', leave);
     }, ref);
     return () => ctx.revert();
   }, []);
