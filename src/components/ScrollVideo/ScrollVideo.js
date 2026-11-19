@@ -46,8 +46,7 @@ export default function ScrollVideo() {
       });
 
       // Card entrance
-      tl.fromTo(`.${styles.card}`, { scale: 0.82, yPercent: 8 }, { scale: 1, yPercent: 0, duration: 0.12 }, 0)
-        .fromTo(`.${styles.intro}`, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.1 }, 0.02);
+      tl.fromTo(`.${styles.card}`, { scale: 0.82, yPercent: 8 }, { scale: 1, yPercent: 0, duration: 0.12 }, 0);
 
       // Callouts pass through one by one
       const calls = gsap.utils.toArray(`.${styles.call}`);
@@ -58,7 +57,6 @@ export default function ScrollVideo() {
 
       // Progress rail
       tl.fromTo(`.${styles.rail} i`, { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
-      tl.to(`.${styles.intro}`, { opacity: 0, x: -30, duration: 0.08 }, 0.9);
     }, root);
 
     return () => ctx.revert();
@@ -68,12 +66,6 @@ export default function ScrollVideo() {
     <section ref={root} className={styles.section} aria-label="Rotating 3D tee">
       <div className={styles.sticky}>
         <div className={styles.glow} />
-
-        <div className={styles.intro}>
-          <p className={styles.eyebrow}>The Drop in 3D</p>
-          <h2 className={styles.title}>Seen from<br />every angle</h2>
-          <p className={styles.hint}>Scroll to spin</p>
-        </div>
 
         <div className={styles.card}>
           <video

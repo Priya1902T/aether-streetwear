@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "aether-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    { "name": "aether-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "aether-alt", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "alt", "run", "dev", "--", "-p", "3001"], "port": 3001 }
   ]
 }
