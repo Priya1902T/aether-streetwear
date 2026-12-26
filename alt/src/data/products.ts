@@ -40,10 +40,10 @@ const colorway = (id: string, name: string, hex: string, filter: string, photogr
   id, name, hex, filter, photographed, images: [HOODIE_IMAGE], available: true,
 });
 
-// Order matches COLORWAYS in GarmentStage.tsx.
+// The 3D stage indexes this list: 0 Midnight, 1 Stone, 3 Moss.
 const COLORS = [
   colorway("midnight", "Midnight", "#17191a", "none", true),
-  colorway("stone", "Stone", "#c9c5bf", "grayscale(1) brightness(2.6)"),
+  colorway("stone", "Stone", "#c9c5bf", "grayscale(1) contrast(.4) brightness(1.8) sepia(.12)"),
   colorway("espresso", "Espresso", "#322115", "brightness(1.6) sepia(1) saturate(1.1) brightness(.8)"),
   colorway("moss", "Moss", "#53634e", "brightness(1.8) sepia(1) hue-rotate(50deg) saturate(.55) brightness(.8)"),
   colorway("plum", "Plum", "#3d2c3a", "brightness(1.7) sepia(1) hue-rotate(260deg) saturate(.55) brightness(.75)"),

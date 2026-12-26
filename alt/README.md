@@ -29,10 +29,11 @@ For a **static, offline visual preview** of the first screen, open `preview.html
 - `src/lib/newsletter.ts` — set `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` to collect emails; without it nothing is sent.
 - `src/app/` — home, `/shop`, `/product/[slug]`, `/size-guide`, `/support`.
 - `src/components/canvasui/` — Canvas UI source (MIT + Commons Clause), from the registry in `components.json`.
+- `src/components/three/` — the home page 3D story: camera path in `keyframes.ts`, shaders in `shaders.ts`, particle counts in `ExperienceStage.tsx`. `NEXT_PUBLIC_DISABLE_3D=1` shows the flat version.
 - `src/components/effects/` — where each effect is used, and its plain-HTML fallback. `NEXT_PUBLIC_FORCE_EFFECTS=0` turns them off.
 
 ## Notes
 
 - Only the Midnight hoodie has been photographed. Other colours are CSS/shader previews, and the extra product views are crops.
 - The bag is stored in the browser. There is no checkout, payment, account or inventory backend.
-- Cloth, Magnify and Peel need HTML-in-Canvas (recent desktop Chrome). Other browsers get the fallbacks.
+- Magnify and Peel need HTML-in-Canvas (recent desktop Chrome). Other browsers get the fallbacks.

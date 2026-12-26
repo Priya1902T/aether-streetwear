@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { lockScroll } from "@/components/SmoothScroll";
 
 /** Native modal dialog: the browser makes the page inert and handles Escape. */
 export default function Modal({ open, onClose, className, labelledBy, children }: {
@@ -20,6 +21,8 @@ export default function Modal({ open, onClose, className, labelledBy, children }
       if (opener.current?.isConnected) opener.current.focus();
     }
   }, [open]);
+
+  useEffect(() => (open ? lockScroll() : undefined), [open]);
 
   return (
     <dialog

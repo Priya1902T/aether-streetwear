@@ -1,12 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { EffectBoundary, useTactile } from "./useTactile";
 
 const Liquid = dynamic(() => import("@/components/canvasui/Liquid"), { ssr: false });
 
 export default function LiquidWordmark() {
-  const enabled = useTactile("motion");
+  // The home page keeps to its single 3D canvas.
+  const home = usePathname() === "/";
+  const enabled = useTactile("motion") && !home;
   const text = <div className="wordmark" aria-hidden="true">FLOATING GARMENT<span>®</span></div>;
   if (!enabled) return text;
   return (
