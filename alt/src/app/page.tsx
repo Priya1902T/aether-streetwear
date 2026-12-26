@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { COLORWAYS } from "@/components/GarmentStage";
+import { Liquid } from "@/components/canvasui/Liquid";
 
 const GarmentStage = dynamic(() => import("@/components/GarmentStage"), { ssr: false });
 
@@ -243,17 +244,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="story" id="story">
-        <div className="story-orbit" aria-hidden="true" />
-        <div className="section-container story-content" data-reveal>
-          <p className="overline">02 / The philosophy</p>
-          <h2>Less weight.<br /><em>More feeling.</em></h2>
-          <div className="story-bottom">
-            <p>Nothing unnecessary. Everything considered. Floating Garment reimagines daily layering through a softer, lighter, freer point of view.</p>
-            <button type="button" className="story-action" onClick={() => scrollTo("#collection")}>Discover the collection <ArrowRight size={22} /></button>
+      {/* Trail colour is --acid. */}
+      <Liquid className="story-liquid" color={[0.725, 0.929, 0.153]}>
+        <section className="story" id="story">
+          <div className="story-orbit" aria-hidden="true" />
+          <div className="section-container story-content" data-reveal>
+            <p className="overline">02 / The philosophy</p>
+            <h2>Less weight.<br /><em>More feeling.</em></h2>
+            <div className="story-bottom">
+              <p>Nothing unnecessary. Everything considered. Floating Garment reimagines daily layering through a softer, lighter, freer point of view.</p>
+              <button type="button" className="story-action" onClick={() => scrollTo("#collection")}>Discover the collection <ArrowRight size={22} /></button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Liquid>
 
       <footer className="footer">
         <button type="button" className="footer-brand" onClick={() => scrollTo("#top")}>FLOATING<br />GARMENT®</button>

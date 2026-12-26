@@ -94,6 +94,9 @@ button:focus-visible { outline: 2px solid #79a00b; outline-offset: 5px; }
 .item-number { font-size:10px; letter-spacing:.12em; color:#69625c; }
 .collection-note { margin:84px 0 0; font-family:var(--serif); font-size:clamp(20px,2.2vw,35px); font-style:italic; text-align:center; }
 .story { min-height:690px; overflow:hidden; position:relative; background:#191919; color:#ece9e4; display:flex; align-items:center; }
+/* Fixed height: in native HTML-in-canvas mode the wrapper gets none from its content. */
+.story-liquid { height:800px; }
+.story-liquid .story { height:100%; min-height:0; }
 .story-orbit { position:absolute; right:-18%; width:850px; height:850px; border:1px solid rgba(220,220,220,.17); border-radius:50%; top:-36%; box-shadow:0 0 0 90px rgba(255,255,255,.015),0 0 0 190px rgba(255,255,255,.012); }
 .story-content { width:100%; z-index:1; padding-top:100px; padding-bottom:100px; }
 .story-content>.overline { margin-bottom:42px; color:var(--acid); }
