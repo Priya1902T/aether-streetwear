@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -133,26 +133,42 @@ function GarmentMesh({ colorIndex, scrollProgress }: Props) {
   );
 }
 
+// R3F rethrows renderer errors (no WebGL, failed texture load) into React, which
+// would otherwise replace the whole page with Next's "Application error" screen.
+class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? <div className="garment-image-fallback" /> : this.props.children;
+  }
+}
+
 export default function GarmentStage(props: Props) {
   return (
     <div className="garment-stage" aria-hidden="true">
       <div className="hoodie-ground-shadow" />
-      <Canvas
-          className="garment-canvas"
-          orthographic
-          gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-          camera={{ position: [0, 0, 20], zoom: 100, near: 0.1, far: 100 }}
-          dpr={[1, 2]}
-          onCreated={({ gl }) => {
-            gl.setClearColor(0x000000, 0);
-          }}
-          fallback={<div className="garment-image-fallback" />}
-          onPointerMissed={() => undefined}
-        >
-          <Suspense fallback={null}>
-            <GarmentMesh {...props} />
-          </Suspense>
+      <CanvasBoundary>
+        <Canvas
+            className="garment-canvas"
+            orthographic
+            gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+            camera={{ position: [0, 0, 20], zoom: 100, near: 0.1, far: 100 }}
+            dpr={[1, 2]}
+            onCreated={({ gl }) => {
+              gl.setClearColor(0x000000, 0);
+            }}
+            fallback={<div className="garment-image-fallback" />}
+            onPointerMissed={() => undefined}
+          >
+            <Suspense fallback={null}>
+              <GarmentMesh {...props} />
+            </Suspense>
         </Canvas>
+      </CanvasBoundary>
     </div>
   );
 }
