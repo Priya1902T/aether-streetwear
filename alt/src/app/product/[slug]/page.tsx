@@ -54,10 +54,10 @@ export default async function ProductPage({ params, searchParams }: Props) {
 
       <TexturedBand preset="raw">
         <section className="section-container tactile-section" aria-labelledby="construction">
-          <h2 id="construction" className="section-title">Fabric &amp; construction</h2>
+          <h2 id="construction" className="section-title" data-split>Fabric &amp; construction</h2>
           <div className="detail-cards">
             {DETAILS.map(([title, text, position]) => (
-              <figure key={title}>
+              <figure key={title} data-clip>
                 <div className="detail-crop"><Image src={HOODIE_IMAGE} alt={text} fill sizes="(max-width: 900px) 100vw, 33vw" style={{ objectPosition: position, transformOrigin: position }} /></div>
                 <figcaption><b>{title}</b><br />{text}</figcaption>
               </figure>
@@ -67,13 +67,13 @@ export default async function ProductPage({ params, searchParams }: Props) {
       </TexturedBand>
 
       <section className="section-container tactile-section" aria-labelledby="inside">
-        <h2 id="inside" className="section-title">Inside the layer</h2>
+        <h2 id="inside" className="section-title" data-split>Inside the layer</h2>
         <PeelStory />
       </section>
 
       <section className="section-container tactile-section" aria-labelledby="related">
-        <h2 id="related" className="section-title">Complete the layer</h2>
-        <div className="collection-grid">
+        <h2 id="related" className="section-title" data-split>Complete the layer</h2>
+        <div className="collection-grid" data-stagger>
           {FEATURED_COLORS.filter((id) => id !== color.id).slice(0, 2).map((id, i) => <ProductCard key={id} product={product} colorId={id} index={i} />)}
           <Link href="/shop?category=shrugs" className="empty-state">Shrugs &amp; layering<br /><em>Coming soon →</em></Link>
         </div>

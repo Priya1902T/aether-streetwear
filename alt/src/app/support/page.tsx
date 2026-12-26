@@ -13,8 +13,8 @@ const SECTIONS = [
 export default function SupportPage() {
   return (
     <main className="section-container prose">
-      <h1 className="page-title">Support</h1>
-      {SECTIONS.map(([id, title, text]) => <section key={id} id={id}><h2>{title}</h2><p>{text}</p></section>)}
+      <h1 className="page-title" data-split="chars">Support</h1>
+      {SECTIONS.map(([id, title, text]) => <section key={id} id={id} data-stagger><h2>{title}</h2><p>{text}</p></section>)}
       {storeConfig.supportEmail && <p>Contact: <a href={`mailto:${storeConfig.supportEmail}`}>{storeConfig.supportEmail}</a></p>}
     </main>
   );

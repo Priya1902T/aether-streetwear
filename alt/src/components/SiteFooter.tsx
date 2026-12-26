@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { scrollToTop } from "@/components/SmoothScroll";
 import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { storeConfig } from "@/config/store";
@@ -39,20 +41,26 @@ export default function SiteFooter() {
       <div className="footer-news">
         <div>
           <p className="overline">Private drop list</p>
-          <h2>First access. <em>Zero noise.</em></h2>
+          <h2 data-split>First access. <em>Zero noise.</em></h2>
           <p>Early word on new colourways and capsule drops.</p>
         </div>
         <form onSubmit={submit} noValidate>
           <label htmlFor="drop-email" className="overline">Email address</label>
-          <div className="footer-field">
+          <div className="footer-field" data-line>
             <input id="drop-email" name="email" type="email" required autoComplete="email" aria-describedby="drop-status" aria-invalid={status === "invalid"} />
-            <button type="submit" disabled={status === "loading"}>Join the list <ArrowRight size={18} /></button>
+            <motion.button type="submit" disabled={status === "loading"} whileHover="hover" whileTap={{ scale: 0.96 }}>
+              Join the list <motion.span variants={{ hover: { x: 6 } }}><ArrowRight size={18} /></motion.span>
+            </motion.button>
           </div>
-          <p id="drop-status" role="status">{MESSAGES[status]}</p>
+          <p id="drop-status" role="status">
+            <AnimatePresence mode="wait">
+              <motion.span key={status} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>{MESSAGES[status]}</motion.span>
+            </AnimatePresence>
+          </p>
         </form>
       </div>
 
-      <div className="footer-grid">
+      <div className="footer-grid" data-stagger>
         {COLUMNS.map((column) => (
           <nav key={column.title} aria-label={column.title}>
             <h3 className="overline">{column.title}</h3>
@@ -70,12 +78,12 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <LiquidWordmark />
+      <div className="wordmark-rise" data-clip><div data-drift="3"><LiquidWordmark /></div></div>
 
       <div className="footer-legal">
         <p>© {new Date().getFullYear()} Floating Garment®. All rights reserved.</p>
         <p>Made for wherever you&apos;re going.</p>
-        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Back to top <ArrowUp size={15} /></button>
+        <button type="button" onClick={scrollToTop}>Back to top <ArrowUp size={15} /></button>
       </div>
     </footer>
   );

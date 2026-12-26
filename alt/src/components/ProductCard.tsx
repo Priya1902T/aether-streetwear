@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, X } from "lucide-react";
@@ -40,13 +41,15 @@ export default function ProductCard({ product, colorId, index }: { product: Prod
         <button ref={trigger} type="button" className="card-add-button" aria-expanded={picking} aria-label={`Quick add ${color.name} ${product.name}`} onClick={() => setPicking((v) => !v)}>
           {picking ? <X size={19} /> : <Plus size={19} />}
         </button>
+        <AnimatePresence>
         {picking && (
-          <div className="quick-sizes" role="group" aria-label="Choose a size">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="quick-sizes" role="group" aria-label="Choose a size">
             {product.sizes.map((size) => (
               <button type="button" key={size.value} disabled={!size.inStock} onClick={() => { add(product.slug, color.id, size.value); setPicking(false); trigger.current?.focus(); }}>{size.label}</button>
             ))}
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
       <div className="card-information">
         <div>

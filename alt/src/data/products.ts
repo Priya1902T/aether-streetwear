@@ -40,7 +40,7 @@ const colorway = (id: string, name: string, hex: string, filter: string, photogr
   id, name, hex, filter, photographed, images: [HOODIE_IMAGE], available: true,
 });
 
-// Order matches COLORWAYS in GarmentStage.tsx.
+// The 3D hoodie indexes colours by position in this list.
 const COLORS = [
   colorway("midnight", "Midnight", "#17191a", "none", true),
   colorway("stone", "Stone", "#c9c5bf", "grayscale(1) brightness(2.6)"),

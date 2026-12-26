@@ -29,6 +29,8 @@ For a **static, offline visual preview** of the first screen, open `preview.html
 - `src/lib/newsletter.ts` — set `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` to collect emails; without it nothing is sent.
 - `src/app/` — home, `/shop`, `/product/[slug]`, `/size-guide`, `/support`.
 - `src/components/canvasui/` — Canvas UI source (MIT + Commons Clause), from the registry in `components.json`.
+- `src/components/home/` — the scroll sections; the 3D camera script is at the top of `components/three/HoodieCanvas.tsx`.
+- `src/components/Motion.tsx` — reveals and parallax on every page, via `data-*` attributes.
 - `src/components/effects/` — where each effect is used, and its plain-HTML fallback. `NEXT_PUBLIC_FORCE_EFFECTS=0` turns them off.
 
 ## Notes

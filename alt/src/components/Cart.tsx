@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, Check, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
@@ -76,6 +77,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider value={{ count, add, open }}>
+      <MotionConfig reducedMotion="user">
       {children}
       <div role="status" className={toast ? "toast" : "sr-only"}>
         {toast && <><Check size={17} />{toast}<button type="button" onClick={open}>View bag <ArrowRight size={14} /></button></>}
@@ -123,6 +125,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           <button type="button" className="outline-button" onClick={close}>Continue exploring <ArrowRight size={20} /></button>
         </div>
       </Modal>
+      </MotionConfig>
     </CartContext.Provider>
   );
 }

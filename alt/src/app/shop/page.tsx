@@ -13,7 +13,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   const visible = products.filter((p) => active === "All" || p.category === active);
   return (
     <main className="section-container tactile-section">
-      <h1 className="page-title">Shop <em>the capsule.</em></h1>
+      <h1 className="page-title" data-split="chars">Shop <em>the capsule.</em></h1>
       <nav className="tabs" aria-label="Categories">
         {CATEGORIES.map((c) => (
           <Link key={c} href={c === "All" ? "/shop" : `/shop?category=${c.toLowerCase()}`} className="chip" aria-current={c === active ? "page" : undefined}>
@@ -22,7 +22,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         ))}
       </nav>
       {visible.length ? (
-        <div className="collection-grid">
+        <div className="collection-grid" data-stagger>
           {visible.flatMap((p) => FEATURED_COLORS.map((id, i) => <ProductCard key={`${p.slug}-${id}`} product={p} colorId={id} index={i} />))}
         </div>
       ) : (

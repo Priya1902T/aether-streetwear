@@ -12,9 +12,16 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => setMenuOpen(false), [pathname]);
   const close = () => setMenuOpen(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className={`site-header ${pathname === "/" ? "" : "is-solid"}`}>
+    <header className={`site-header ${pathname === "/" ? `is-home ${scrolled ? "is-scrolled" : ""}` : "is-solid"}`}>
       <Link href="/" className="brand-mark" aria-label="Floating Garment home" onClick={close}>
         <span>FLOATING</span>
         <span>GARMENT<span className="brand-registered">®</span></span>
