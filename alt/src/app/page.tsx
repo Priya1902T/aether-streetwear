@@ -1,58 +1,38 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Feather,
-  Infinity as InfinityIcon,
-  Layers3,
-  Menu,
-  Minus,
-  Plus,
-  ShoppingBag,
-  X,
-} from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDown, ArrowRight, Feather, Infinity as InfinityIcon, Layers3 } from "lucide-react";
 import { COLORWAYS } from "@/components/GarmentStage";
-import { Liquid } from "@/components/canvasui/Liquid";
+import FabricTag from "@/components/effects/FabricTag";
+import TexturedBand from "@/components/effects/TexturedBand";
+import ProductCard from "@/components/ProductCard";
+import { FEATURED_COLORS, products } from "@/data/products";
 
 const GarmentStage = dynamic(() => import("@/components/GarmentStage"), { ssr: false });
 
-type CartLine = { colorIndex: number; quantity: number };
+const CRAFT = [
+  ["01 / Weight", "A relaxed drape that is made to move with you."],
+  ["02 / Structure", "A roomy hood, dropped shoulder and clean sleeve piping."],
+  ["03 / Care", "Full care guidance will arrive with final fabric specifications."],
+];
 
 export default function HomePage() {
   const [colorIndex, setColorIndex] = useState(0);
-  const [cart, setCart] = useState<CartLine[]>([]);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePanel, setActivePanel] = useState(0);
-  const [toast, setToast] = useState("");
-  const lenisRef = useRef<import("lenis").default | null>(null);
   const scrollProgress = useRef(0);
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const product = products[0];
+  const color = product.colorways[colorIndex];
+  const href = `/product/${product.slug}?color=${color.id}`;
 
   useEffect(() => {
-    let cleanup = () => {};
-    let disposed = false;
-    const initialize = async () => {
-      const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
-        import("lenis"),
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (disposed) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const lenis = new Lenis({ duration: 1.25, smoothWheel: true, wheelMultiplier: 0.86 });
-      lenisRef.current = lenis;
-      lenis.on("scroll", ScrollTrigger.update);
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-
-      const tween = gsap.to(".hero-heading", {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      gsap.to(".hero-heading", {
         yPercent: -14,
         opacity: 0.25,
         ease: "none",
@@ -67,56 +47,11 @@ export default function HomePage() {
           },
         },
       });
-      const captions = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-      const revealTweens = captions.map((el) =>
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 42 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1.1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          },
-        ),
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) =>
+        gsap.from(el, { opacity: 0, y: 42, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }),
       );
-      cleanup = () => {
-        tween.kill();
-        revealTweens.forEach((animation) => animation.kill());
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-        gsap.ticker.remove(tick);
-        lenis.destroy();
-        lenisRef.current = null;
-      };
-    };
-    void initialize();
-    return () => {
-      disposed = true;
-      cleanup();
-    };
-  }, []);
-
-  const scrollTo = useCallback((target: string) => {
-    setMobileMenuOpen(false);
-    if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: 0 });
-    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-  }, []);
-
-  const addToCart = useCallback((selectedColor = colorIndex) => {
-    setCart((previous) => {
-      const existing = previous.find((item) => item.colorIndex === selectedColor);
-      if (existing) return previous.map((item) => item.colorIndex === selectedColor ? { ...item, quantity: item.quantity + 1 } : item);
-      return [...previous, { colorIndex: selectedColor, quantity: 1 }];
     });
-    setToast(`${COLORWAYS[selectedColor].name} Orbit Hoodie added to bag`);
-    window.setTimeout(() => setToast(""), 2800);
-  }, [colorIndex]);
-
-  const updateQuantity = useCallback((selectedColor: number, by: number) => {
-    setCart((previous) => previous
-      .map((item) => item.colorIndex === selectedColor ? { ...item, quantity: item.quantity + by } : item)
-      .filter((item) => item.quantity > 0));
+    return () => context.revert();
   }, []);
 
   return (
@@ -124,25 +59,6 @@ export default function HomePage() {
       <section className="hero" id="top" aria-label="Floating Garment new collection">
         <div className="hero-grain" aria-hidden="true" />
         <div className="background-sweep" aria-hidden="true" />
-
-        <header className="site-header">
-          <button type="button" className="brand-mark" onClick={() => scrollTo("#top")} aria-label="Floating Garment home">
-            <span>FLOATING</span>
-            <span>GARMENT<span className="brand-registered">®</span></span>
-          </button>
-          <nav className={`main-nav ${mobileMenuOpen ? "menu-open" : ""}`} aria-label="Main navigation">
-            <button type="button" onClick={() => scrollTo("#collection")}>Shop</button>
-            <button type="button" onClick={() => scrollTo("#story")}>Story</button>
-            <span className="nav-divider" aria-hidden="true" />
-            <button type="button" className="cart-trigger" onClick={() => { setCartOpen(true); setMobileMenuOpen(false); }}>
-              <span>Cart ({cartCount})</span>
-              <ShoppingBag strokeWidth={1.4} size={27} aria-hidden="true" />
-            </button>
-          </nav>
-          <button type="button" className="mobile-menu-button" onClick={() => setMobileMenuOpen((isOpen) => !isOpen)} aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}>
-            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
-        </header>
 
         <h1 className="hero-heading">Floating <span>Garment</span></h1>
         <p className="hero-category overline">Hoodies <span>/</span> Shrugs <span>/</span> Layering essentials</p>
@@ -155,18 +71,11 @@ export default function HomePage() {
         </svg>
 
         <GarmentStage colorIndex={colorIndex} scrollProgress={scrollProgress} />
+        <Link href={href} className="hero-garment-link" aria-label={`View Orbit Hoodie in ${color.name}`} />
 
-        <div className="slide-index" aria-label="Section progress">
-          {["01", "02", "03", "04"].map((item, index) => (
-            <button
-              type="button"
-              key={item}
-              className={activePanel === index ? "is-active" : ""}
-              onClick={() => index === 0 ? scrollTo("#top") : scrollTo(index === 1 ? "#collection" : "#story")}
-              aria-label={`Go to section ${item}`}
-            >
-              {item}
-            </button>
+        <div className="slide-index">
+          {([["01", "#top", "Top"], ["02", "#collection", "Collection"], ["03", "#philosophy", "Philosophy"], ["04", "#fabric", "Fabric"]] as const).map(([item, target, label], index) => (
+            <a href={target} key={item} className={activePanel === index ? "is-active" : ""} aria-label={label}>{item}</a>
           ))}
           <span className="slide-index-track" />
         </div>
@@ -175,18 +84,18 @@ export default function HomePage() {
           <p className="overline intro-eyebrow">New collection</p>
           <h2>Weightless<br />Comfort.</h2>
           <p className="intro-description overline">Premium hoodies &amp; shrugs<br />that move with you.</p>
-          <button type="button" className="explore-button" onClick={() => scrollTo("#collection")}>
+          <Link href="#collection" className="explore-button">
             <span>Explore collection</span>
             <span className="explore-button-icon"><ArrowRight size={24} strokeWidth={1.5} /></span>
-          </button>
+          </Link>
         </div>
 
         <div className="product-intro">
           <div className="product-eyebrow"><span className="overline">Signature hoodie</span><span className="eyebrow-rule" /></div>
-          <h2>Orbit Hoodie</h2>
-          <p className="product-description">A modern essential crafted for<br />all-day comfort, structure and style.</p>
+          <h2><Link href={href}>Orbit Hoodie</Link></h2>
+          <p className="product-description">A modern essential crafted for <br />all-day comfort, structure and style.</p>
           <fieldset className="color-picker">
-            <legend className="overline">Colour</legend>
+            <legend className="overline">Colour: {color.name}</legend>
             <div className="swatch-row">
               {COLORWAYS.map((color, index) => (
                 <button
@@ -202,6 +111,7 @@ export default function HomePage() {
               ))}
             </div>
           </fieldset>
+          <Link href={href} className="text-button">View Orbit Hoodie →</Link>
           <div className="product-qualities">
             <div><Feather size={29} strokeWidth={1.15} /><span>Ultra<br />soft</span></div>
             <div><Layers3 size={29} strokeWidth={1.15} /><span>Premium<br />fabric</span></div>
@@ -209,11 +119,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <button type="button" className="scroll-cue" onClick={() => scrollTo("#collection")}>
+        <a href="#collection" className="scroll-cue">
           <span className="scroll-line" />
           <span className="scroll-cue-center"><span className="overline">Scroll to explore</span><ArrowDown size={23} strokeWidth={1.2} /></span>
           <span className="scroll-line" />
-        </button>
+        </a>
       </section>
 
       <section className="collection" id="collection">
@@ -222,71 +132,39 @@ export default function HomePage() {
             <p className="overline">01 / The collection</p>
             <div className="collection-header-row">
               <h2>Made to <em>move.</em></h2>
-              <p>Meet the everyday essential that refuses to feel ordinary. Thoughtful details. Uncompromising comfort.</p>
+              <p>The Signature Capsule · Three colourways of the Orbit Hoodie.</p>
             </div>
           </div>
           <div className="collection-grid">
-            {[0, 1, 3].map((index, i) => (
-              <article className={`collection-card collection-card-${i + 1}`} data-reveal key={index}>
-                <div className="collection-product-image">
-                  <span className="card-corner overline">0{i + 1} / 03</span>
-                  <img src="/assets/orbit-hoodie.png" alt={`Orbit Hoodie — ${COLORWAYS[index].name} colourway`} className={`card-hoodie card-hoodie-${index}`} />
-                  <button type="button" className="card-add-button" onClick={() => addToCart(index)} aria-label={`Add ${COLORWAYS[index].name} Orbit Hoodie to bag`}><Plus size={19} /></button>
-                </div>
-                <div className="card-information">
-                  <div><h3>Orbit Hoodie</h3><p>{COLORWAYS[index].name} / Signature edition</p></div>
-                  <span className="item-number">FG—0{i + 1}</span>
-                </div>
-              </article>
-            ))}
+            {FEATURED_COLORS.map((id, i) => <ProductCard key={id} product={product} colorId={id} index={i} />)}
           </div>
           <p className="collection-note">Designed for the space between going somewhere and being everywhere.</p>
         </div>
       </section>
 
-      {/* Trail colour is --acid. */}
-      <Liquid className="story-liquid" color={[0.725, 0.929, 0.153]}>
-        <section className="story" id="story">
-          <div className="story-orbit" aria-hidden="true" />
-          <div className="section-container story-content" data-reveal>
+      <section className="story" id="philosophy">
+        <div className="story-orbit" aria-hidden="true" />
+        <div className="section-container story-content">
+          <div className="story-copy" data-reveal>
             <p className="overline">02 / The philosophy</p>
             <h2>Less weight.<br /><em>More feeling.</em></h2>
-            <div className="story-bottom">
-              <p>Nothing unnecessary. Everything considered. Floating Garment reimagines daily layering through a softer, lighter, freer point of view.</p>
-              <button type="button" className="story-action" onClick={() => scrollTo("#collection")}>Discover the collection <ArrowRight size={22} /></button>
+            <p>Nothing unnecessary. Everything considered. Floating Garment reimagines daily layering through a softer, lighter, freer point of view.</p>
+            <Link href="#collection" className="story-action">Discover the collection <ArrowRight size={22} /></Link>
+          </div>
+          <FabricTag />
+        </div>
+      </section>
+
+      <section className="craft" id="fabric" aria-labelledby="craft-title">
+        <TexturedBand preset="linen">
+          <div className="section-container">
+            <h2 id="craft-title" className="sr-only">Fabric and craft</h2>
+            <div className="craft-grid">
+              {CRAFT.map(([title, text]) => <div key={title}><h3 className="overline">{title}</h3><p>{text}</p></div>)}
             </div>
           </div>
-        </section>
-      </Liquid>
-
-      <footer className="footer">
-        <button type="button" className="footer-brand" onClick={() => scrollTo("#top")}>FLOATING<br />GARMENT®</button>
-        <p>Made for wherever you&apos;re going.</p>
-        <button type="button" onClick={() => scrollTo("#top")}>Back to top <ArrowLeft size={16} className="back-top-arrow" /></button>
-      </footer>
-
-      {toast && <div className="toast" role="status"><Check size={17} />{toast}<button type="button" aria-label="View bag" onClick={() => { setCartOpen(true); setToast(""); }}>View bag <ArrowRight size={14} /></button></div>}
-
-      {cartOpen && (
-        <div className="cart-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setCartOpen(false); }}>
-          <aside className="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
-            <div className="cart-drawer-top"><div><p className="overline">Your selection</p><h2 id="cart-title">Shopping bag ({cartCount})</h2></div><button type="button" onClick={() => setCartOpen(false)} aria-label="Close bag"><X size={25} /></button></div>
-            {cart.length === 0 ? (
-              <div className="empty-bag"><ShoppingBag size={53} strokeWidth={1} /><h3>Your bag is floating.</h3><p>Find your next everyday essential.</p><button type="button" onClick={() => { setCartOpen(false); scrollTo("#collection"); }}>Explore the collection <ArrowRight size={19} /></button></div>
-            ) : (
-              <div className="cart-items">
-                {cart.map((item) => (
-                  <div className="cart-item" key={item.colorIndex}>
-                    <div className="cart-item-image"><img src="/assets/orbit-hoodie.png" alt="Orbit Hoodie" /></div>
-                    <div className="cart-item-details"><h3>Orbit Hoodie</h3><p>{COLORWAYS[item.colorIndex].name} / Signature edition</p><div className="qty-controls"><button type="button" onClick={() => updateQuantity(item.colorIndex, -1)} aria-label="Remove one"><Minus size={15} /></button><span>{item.quantity}</span><button type="button" onClick={() => updateQuantity(item.colorIndex, 1)} aria-label="Add one"><Plus size={15} /></button></div></div>
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="cart-drawer-foot"><p>Concept storefront — checkout and pricing require a commerce backend.</p><button type="button" onClick={() => setCartOpen(false)}>Continue exploring <ArrowRight size={20} /></button></div>
-          </aside>
-        </div>
-      )}
+        </TexturedBand>
+      </section>
     </main>
   );
 }

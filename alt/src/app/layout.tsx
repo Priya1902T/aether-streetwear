@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { CartProvider } from "@/components/Cart";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,13 +12,21 @@ export const metadata: Metadata = {
     title: "Floating Garment® — The Orbit Hoodie",
     description: "Weightless comfort. Premium hoodies and shrugs that move with you.",
     type: "website",
+    images: ["/assets/orbit-hoodie.png"],
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <CartProvider>
+          <SmoothScroll />
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </CartProvider>
+      </body>
     </html>
   );
 }
